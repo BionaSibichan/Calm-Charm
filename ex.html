@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Animated Login & Signup</title>
+<link rel="stylesheet" href="exc.css" />
+</head>
+<body>
+<div class="container">
+  <div class="form-box login">
+    <h2>Login</h2>
+    <form action="login.php" method="POST">
+      <div class="input-box">
+        <input type="email"  name="email"required />
+        <label>Email</label>
+      </div>
+      <div class="input-box">
+        <input type="password" name="password" required />
+        <label>Password</label>
+      </div>
+      <button type="submit" class="btn" id="loginBtn">Login</button>
+      <p class="switch">Don't have an account? <a href="#" id="toSignup">Sign up</a></p>
+    </form>
+  </div>
+
+  <div class="form-box signup">
+    <h2>Sign Up</h2>
+    <form action="register.php" method="POST">
+      <div class="input-box">
+      <input type="text" name="name" required />
+      <label>Username</label>
+      </div>
+      <div class="input-box">
+        <input type="email" name="email" required />
+        <label>Email</label>
+      </div>
+      <div class="input-box">
+        <input type="text" name="phoneno" required />
+        <label>Phoneno</label>
+      </div>
+       <div class="input-box">
+       <input type="password" name="password" required />
+       <label>Password</label>
+      </div>
+      <button type="submit" class="btn">Sign Up</button>
+      <p class="switch">Already have an account? <a href="#" id="toLogin">Login</a></p>
+    </form>
+  </div>
+</div>
+
+<script src="exj.js"></script>
+
+</body>
+</html>

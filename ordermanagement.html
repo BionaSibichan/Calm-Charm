@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Management - Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; display: flex; background: #f9fafb; }
+    .sidebar { width: 220px; height: 100vh; background: #3e1f47; color: white; position: fixed; left: 0; top: 0; padding-top: 1rem; }
+    .sidebar h2 { text-align: center; margin-bottom: 1rem; font-size: 1.3rem; background: #2c1433; padding: 10px; }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar ul li { margin: 0.8rem 0; }
+    .sidebar a { color: #d1d5db; text-decoration: none; padding: 10px 20px; display: block; border-radius: 6px; transition: background 0.3s ease; }
+    .sidebar a:hover { background: #5c2f6e; color: white; }
+    .main { margin-left: 220px; padding: 20px; width: 100%; }
+    .topbar { background: #fff; padding: 15px 20px; border-radius: 10px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar h1 { font-size: 1.3rem; color: #3e1f47; }
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab { background: #e5e7eb; padding: 10px 15px; border-radius: 8px; cursor: pointer; font-weight: 500; transition: background 0.3s ease; }
+    .tab.active, .tab:hover { background: #4f46e5; color: white; }
+    table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f3f4f6; font-weight: 600; color: #374151; }
+    tr:hover td { background: #f9fafb; }
+    .status { padding: 4px 8px; border-radius: 6px; font-size: 0.85rem; font-weight: 500; }
+    .pending { background: #fef3c7; color: #92400e; }
+    .shipped { background: #dbeafe; color: #1e40af; }
+    .delivered { background: #dcfce7; color: #166534; }
+    .cancelled { background: #fee2e2; color: #991b1b; }
+    .btn { padding: 5px 10px; border: none; border-radius: 5px; cursor: pointer; font-size: 0.85rem; }
+    .btn-invoice { background: #4f46e5; color: white; }
+    .btn-invoice:hover { background: #3730a3; }
+
+    /* Invoice Template (hidden) */
+    #invoiceTemplate { display: none; padding: 20px; font-family: 'Poppins', sans-serif; }
+    #invoiceTemplate h2 { text-align: center; color: #3e1f47; }
+    #invoiceTemplate table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    #invoiceTemplate th, #invoiceTemplate td { border: 1px solid #ddd; padding: 8px; }
+    #invoiceTemplate th { background: #f3f4f6; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li><a href="dashboard.html">📊 Dashboard</a></li>
+      <li><a href="productmanagement.html">📦 Products</a></li>
+      <li><a href="ordermanagement.html">📝 Orders</a></li>
+      <li><a href="customers.html">👥 Customers</a></li>
+      <li><a href="queries.html">💬 Queries</a></li>
+      <li><a href="settings.html">⚙ Settings</a></li>
+      <li><a href="logout.php">🚪 Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main content -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Order Management</h1>
+      <span>Welcome, Admin</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-filter="all">📝 All Orders</div>
+      <div class="tab" data-filter="pending">🚚 Pending / Processing</div>
+      <div class="tab" data-filter="shipped">📦 Shipped</div>
+      <div class="tab" data-filter="delivered">✅ Delivered</div>
+      <div class="tab" data-filter="cancelled">❌ Cancelled / Returns</div>
+      <div class="tab" data-filter="invoice">🧾 Invoice Generator</div>
+    </div>
+
+    <!-- Orders Table -->
+    <table id="ordersTable">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>Customer</th>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Invoice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-status="pending">
+          <td>#1001</td>
+          <td>Priya Sharma</td>
+          <td>2025-09-17</td>
+          <td>₹ 1,200</td>
+          <td><span class="status pending">Pending</span></td>
+          <td><button class="btn btn-invoice" onclick="generateInvoice('1001','Priya Sharma','2025-09-17','₹ 1,200','Pending')">🧾</button></td>
+        </tr>
+        <tr data-status="shipped">
+          <td>#1002</td>
+          <td>Amit Verma</td>
+          <td>2025-09-16</td>
+          <td>₹ 2,450</td>
+          <td><span class="status shipped">Shipped</span></td>
+          <td><button class="btn btn-invoice" onclick="generateInvoice('1002','Amit Verma','2025-09-16','₹ 2,450','Shipped')">🧾</button></td>
+        </tr>
+        <tr data-status="delivered">
+          <td>#1003</td>
+          <td>Neha Gupta</td>
+          <td>2025-09-15</td>
+          <td>₹ 3,000</td>
+          <td><span class="status delivered">Delivered</span></td>
+          <td><button class="btn btn-invoice" onclick="generateInvoice('1003','Neha Gupta','2025-09-15','₹ 3,000','Delivered')">🧾</button></td>
+        </tr>
+        <tr data-status="cancelled">
+          <td>#1004</td>
+          <td>Rohan Mehta</td>
+          <td>2025-09-14</td>
+          <td>₹ 900</td>
+          <td><span class="status cancelled">Cancelled</span></td>
+          <td><button class="btn btn-invoice" onclick="generateInvoice('1004','Rohan Mehta','2025-09-14','₹ 900','Cancelled')">🧾</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Hidden Invoice Template -->
+  <div id="invoiceTemplate">
+    <h2>Cosmetics Store - Invoice</h2>
+    <p><strong>Order ID:</strong> <span id="invOrderId"></span></p>
+    <p><strong>Customer:</strong> <span id="invCustomer"></span></p>
+    <p><strong>Date:</strong> <span id="invDate"></span></p>
+    <p><strong>Status:</strong> <span id="invStatus"></span></p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Item</th>
+          <th>Qty</th>
+          <th>Price</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Cosmetics Products (sample)</td>
+          <td>1</td>
+          <td id="invAmount"></td>
+        </tr>
+      </tbody>
+    </table>
+    <p style="text-align:right; margin-top:15px;"><strong>Total: </strong><span id="invAmountTotal"></span></p>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const rows = document.querySelectorAll("#ordersTable tbody tr");
+
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        const filter = tab.dataset.filter;
+
+        rows.forEach(row => {
+          if (filter === "all") {
+            row.style.display = "";
+          } else if (row.dataset.status === filter) {
+            row.style.display = "";
+          } else {
+            row.style.display = "none";
+          }
+        });
+
+        if (filter === "invoice") {
+          alert("🧾 Click the invoice button in a row to generate invoice!");
+        }
+      });
+    });
+
+    function generateInvoice(orderId, customer, date, amount, status) {
+      document.getElementById("invOrderId").innerText = orderId;
+      document.getElementById("invCustomer").innerText = customer;
+      document.getElementById("invDate").innerText = date;
+      document.getElementById("invAmount").innerText = amount;
+      document.getElementById("invAmountTotal").innerText = amount;
+      document.getElementById("invStatus").innerText = status;
+
+      let invoice = document.getElementById("invoiceTemplate").innerHTML;
+      let w = window.open('', '', 'width=800,height=600');
+      w.document.write('<html><head><title>Invoice</title></head><body>');
+      w.document.write(invoice);
+      w.document.write('</body></html>');
+      w.document.close();
+      w.print();
+    }
+  </script>
+
+</body>
+</html>

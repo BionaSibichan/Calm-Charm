@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart - Calm & Charm</title>
+  <link rel="stylesheet" href="shop.css">
+</head>
+<body>
+  <header>
+    <div class="logo">Calm & Charm</div>
+    <div class="cart-icon" onclick="window.location.href='cart.html'">
+      🛒 <span class="cart-count" id="cartCount">0</span>
+    </div>
+  </header>
+
+  <main style="max-width: 960px; margin: auto; padding: 20px;">
+    <h2>Your Cart</h2>
+
+    <!-- Continue Shopping Button -->
+    <button onclick="window.location.href='shopp.html'" style="margin-bottom: 20px; background: #6a1b9a; color: white; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer;">
+      ⬅ Continue Shopping
+    </button>
+
+    <!-- Empty Cart Message -->
+    <div id="emptyCart" style="display: none; text-align: center; margin-top: 40px;">
+      <img src="https://cdn-icons-png.flaticon.com/512/2038/2038854.png" style="width: 150px; opacity: 0.5;">
+      <p style="color: #888; font-size: 1.2em;">Your cart is empty</p>
+      <button onclick="window.location.href='shopp.html'" style="background: #a278b5; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer;">
+        🛍 Start Shopping
+      </button>
+    </div>
+
+    <!-- Cart Items -->
+    <div id="cartItems"></div>
+    <hr>
+    <p id="itemCount" style="font-weight: bold;"></p>
+    <div id="cartPrice"></div>
+  </main>
+
+  <!-- Thank You Popup -->
+  <div id="orderPopup" style="display:none;position:fixed;top:30px;left:50%;transform:translateX(-50%);background:#28a745;color:#fff;padding:16px 32px;border-radius:8px;font-weight:bold;font-size:1.1em;z-index:2000;">
+    ✅ Thank you! Your order has been placed.
+  </div>
+
+  <!-- Include JS -->
+  <script src="shop.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (typeof getCartKey !== 'function' || typeof renderCart !== 'function') {
+        alert("❌ Error: cart functions not loaded. Check if shop.js is working.");
+        return;
+      }
+
+      const cart = JSON.parse(localStorage.getItem(getCartKey())) || [];
+      const cartQuantities = JSON.parse(localStorage.getItem('cartQuantities_' + getCurrentUserEmail())) || {};
+
+      document.getElementById('cartCount').textContent = cart.length;
+
+      if (cart.length === 0) {
+        document.getElementById('emptyCart').style.display = 'block';
+        document.getElementById('cartItems').style.display = 'none';
+        document.getElementById('cartPrice').innerHTML = '';
+        document.getElementById('itemCount').textContent = '';
+        return;
+      }
+
+      document.getElementById('emptyCart').style.display = 'none';
+      document.getElementById('cartItems').style.display = 'block';
+
+      renderCart();
+
+      
+
+      // Attach Place Order after renderCart sets the button
+      setTimeout(() => {
+        const btn = document.getElementById('proceedBtn');
+        if (btn) {
+          btn.onclick = function () {
+            document.getElementById('orderPopup').style.display = 'block';
+            setTimeout(() => {
+              document.getElementById('orderPopup').style.display = 'none';
+              localStorage.setItem(getCartKey(), JSON.stringify([]));
+              localStorage.removeItem('cartQuantities_' + getCurrentUserEmail());
+              document.getElementById('cartCount').textContent = 0;
+              window.location.href = 'shopp.html';
+            }, 2500);
+          };
+        }
+      }, 300);
+    });
+  </script>
+</body>
+</html>

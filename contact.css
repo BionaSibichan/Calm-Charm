@@ -1,0 +1,144 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: 
+        linear-gradient(rgba(255,255,255,0.6), rgba(247,197,224,0.25)),
+        url('contact.jpg') no-repeat center center fixed;
+    background-size: cover;
+    min-height: 90vh;
+    margin: 0;
+    padding: 0;
+}
+
+.contact-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+.contact-info-box, .contact-form-box {
+    background: rgba(255,255,255,0.8);
+    border-radius: 14px;
+    box-shadow: 0 0 24px #ccc;
+    padding: 40px 30px;
+    width: 400px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.contact-info-box::before,
+.contact-form-box::before {
+    content: "";
+    position: absolute;
+    top: -40px;
+    right: -40px;
+    width: 120px;
+    height: 120px;
+    background: radial-gradient(circle, #f7c5e0 0%, transparent 70%);
+    opacity: 0.25;
+    z-index: 0;
+}
+
+.contact-info-box:hover, .contact-form-box:hover {
+    box-shadow: 0 16px 48px rgba(163, 191, 250, 0.22), 0 4px 18px rgba(247, 197, 224, 0.16);
+    transform: translateY(-6px) scale(1.02);
+}
+
+.contact-info-box h2,
+.contact-form-box h2 {
+    color: #a278b5;
+    margin-bottom: 22px;
+    text-align: center;
+    font-family: 'Segoe Script', cursive, sans-serif;
+    font-size: 2em;
+    letter-spacing: 1px;
+    text-shadow: 1px 2px 8px #f7c5e0;
+    z-index: 1;
+    position: relative;
+}
+
+.contact-info-box p {
+    color: #444;
+    font-size: 1.18em;
+    margin: 16px 0;
+    text-align: center;
+    z-index: 1;
+    position: relative;
+}
+
+.contact-form-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    z-index: 1;
+    position: relative;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    color: #4f8cff;
+    font-weight: 600;
+    font-size: 1.08em;
+    letter-spacing: 0.5px;
+}
+
+.form-group input,
+.form-group textarea {
+    padding: 12px 14px;
+    border: 2px solid #a3bffa;
+    border-radius: 10px;
+    font-size: 1.08em;
+    background: #f8fafc;
+    resize: none;
+    transition: border 0.2s, box-shadow 0.2s;
+    box-shadow: 0 1px 6px rgba(163, 191, 250, 0.07);
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    border: 2px solid #a278b5;
+    outline: none;
+    box-shadow: 0 2px 12px #f7c5e0;
+}
+
+button[type="submit"] {
+    background: linear-gradient(90deg, #a3bffa 0%, #f7c5e0 100%);
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 14px 0;
+    font-size: 1.15em;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(163, 191, 250, 0.13);
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 1px;
+}
+
+button[type="submit"]:hover {
+    background: linear-gradient(90deg, #a278b5 0%, #f7c5e0 100%);
+    transform: scale(1.04);
+}
+
+@media (max-width: 950px) {
+    .contact-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 32px;
+        padding: 36px 4px;
+    }
+    .contact-info-box, .contact-form-box {
+        max-width: 98vw;
+        padding: 28px 8px 20px 8px;
+    }
+    .contact-info-box h2,
+    .contact-form-box h2 {
+        font-size: 1.3em;
+    }
+}

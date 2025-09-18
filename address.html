@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Address</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background: #fafbfc;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #222;
+        }
+        .address-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 16px;
+        }
+        .address-card {
+            background: #fff;
+            border-radius: 14px;
+            box-shadow: 0 2px 18px rgba(0,0,0,0.07);
+            padding: 32px;
+            margin-bottom: 24px;
+        }
+        .address-card h2 {
+            font-size: 2em;
+            font-weight: 700;
+            margin-bottom: 24px;
+            margin-top: 0;
+        }
+        .address-card h3 {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            margin-top: 0;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #eee;
+            border-radius: 8px;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #e5006d;
+        }
+        .form-group input.auto-filled {
+            background-color: #f0f8ff;
+            border-color: #4CAF50;
+        }
+        .form-row {
+            display: flex;
+            gap: 16px;
+        }
+        .form-row .form-group {
+            flex: 1;
+        }
+        .order-summary {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+        .order-summary h3 {
+            margin: 0 0 16px 0;
+            font-size: 1.3em;
+        }
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .summary-total {
+            font-weight: bold;
+            font-size: 1.1em;
+            border-top: 1px solid #ddd;
+            padding-top: 8px;
+            margin-top: 12px;
+        }
+        .proceed-btn {
+            width: 100%;
+            padding: 16px 0;
+            background: #e5006d;
+            color: #fff;
+            font-size: 1.2em;
+            font-weight: bold;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .proceed-btn:hover {
+            background: #b80054;
+        }
+        .proceed-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .item-list {
+            max-height: 200px;
+            overflow-y: auto;
+            margin-bottom: 16px;
+        }
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            align-items: center;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .item-image {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-right: 12px;
+            background: #f0f0f0;
+        }
+        .item-details {
+            flex: 1;
+        }
+        .item-name {
+            font-weight: bold;
+            margin-bottom: 4px;
+        }
+        .item-brand {
+            color: #666;
+            font-size: 0.9em;
+            margin-bottom: 2px;
+        }
+        .item-qty {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .item-price {
+            text-align: right;
+        }
+        .item-total {
+            font-weight: bold;
+            margin-bottom: 2px;
+        }
+        .item-old-price {
+            color: #888;
+            text-decoration: line-through;
+            font-size: 0.9em;
+        }
+        .loading-indicator {
+            display: none;
+            color: #666;
+            font-style: italic;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        .error-message {
+            color: #f44336;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+        @media (max-width: 600px) {
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .address-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="address-container">
+        <!-- Order Summary -->
+        <div class="address-card">
+            <h3>Order Summary</h3>
+            <div class="item-list" id="item-list">
+                <!-- Cart items will be populated here -->
+                <div style="color: #888; text-align: center; padding: 20px;">
+                    Loading order details...
+                </div>
+            </div>
+            <div class="order-summary">
+                <div class="summary-row">
+                    <span>Items:</span>
+                    <span id="items-count">0 items</span>
+                </div>
+                <div class="summary-row">
+                    <span>Subtotal:</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Discount:</span>
+                    <span id="discount" style="color: green;">-₹0</span>
+                </div>
+                <div class="summary-row">
+                    <span>Shipping:</span>
+                    <span id="shipping">₹49</span>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Total Amount:</span>
+                    <span id="total-amount">₹0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Address Form -->
+        <div class="address-card">
+            <h2>Delivery Address</h2>
+            <form id="addressForm">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                    <div class="loading-indicator" id="nameLoading">Loading user data...</div>
+                    <div class="error-message" id="nameError"></div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="mobile">Mobile Number *</label>
+                        <input type="tel" id="mobile" name="mobile" pattern="[0-9]{10}" required>
+                        <div class="loading-indicator" id="mobileLoading">Loading mobile number...</div>
+                        <div class="error-message" id="mobileError"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" readonly>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="address">House/Building/Company *</label>
+                    <input type="text" id="address" name="address" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="area">Area/Locality *</label>
+                    <input type="text" id="area" name="area" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" name="city" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="state">State *</label>
+                        <select id="state" name="state" required>
+                            <option value="">Select State</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                            <option value="Ladakh">Ladakh</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Puducherry">Puducherry</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="pincode">Pincode *</label>
+                        <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="landmark">Landmark (Optional)</label>
+                    <input type="text" id="landmark" name="landmark">
+                </div>
+
+                <div class="form-group">
+                    <label for="addressType">Address Type</label>
+                    <select id="addressType" name="addressType">
+                        <option value="home">Home</option>
+                        <option value="office">Office</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="proceed-btn" id="proceedToPaymentBtn">
+                    Proceed to Payment
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Function to get current user email (same as in shop.js)
+        function getCurrentUserEmail() {
+            let email = localStorage.getItem('currentUser');
+            
+            if (!email) {
+                const urlParams = new URLSearchParams(window.location.search);
+                email = urlParams.get('email');
+                if (email) {
+                    localStorage.setItem('currentUser', email);
+                }
+            }
+            
+            if (!email) {
+                email = sessionStorage.getItem('currentUserEmail');
+            }
+            
+            if (!email) {
+                email = localStorage.getItem('currentUserForOrder');
+            }
+            
+            return email || 'guest';
+        }
+
+        // Function to fetch user data from database
+        async function fetchUserData(email) {
+            if (!email || email === 'guest') {
+                return null;
+            }
+
+            try {
+                // Show loading indicators
+                document.getElementById('nameLoading').style.display = 'block';
+                document.getElementById('mobileLoading').style.display = 'block';
+
+                // Make API call to fetch user data
+                const response = await fetch('fetch_user_data.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({ email: email })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+
+                const userData = await response.json();
+
+                // Hide loading indicators
+                document.getElementById('nameLoading').style.display = 'none';
+                document.getElementById('mobileLoading').style.display = 'none';
+
+                if (userData.success) {
+                    return userData.data;
+                } else {
+                    throw new Error(userData.message || 'Failed to fetch user data');
+                }
+
+            } catch (error) {
+                console.error('Error fetching user data:', error);
+                
+                // Hide loading indicators
+                document.getElementById('nameLoading').style.display = 'none';
+                document.getElementById('mobileLoading').style.display = 'none';
+                
+                // Show error messages
+                document.getElementById('nameError').textContent = 'Failed to load user data';
+                document.getElementById('mobileError').textContent = 'Failed to load user data';
+                
+                return null;
+            }
+        }
+
+        // Function to populate user fields
+        async function populateUserFields() {
+            const currentUser = getCurrentUserEmail();
+            console.log('Current user on address page:', currentUser);
+
+            // Set email field
+            const emailField = document.getElementById('email');
+            if (emailField && currentUser !== 'guest') {
+                emailField.value = currentUser;
+            }
+
+            // Fetch and populate user data
+            if (currentUser !== 'guest') {
+                const userData = await fetchUserData(currentUser);
+                
+                if (userData) {
+                    const fullNameField = document.getElementById('fullName');
+                    const mobileField = document.getElementById('mobile');
+
+                    if (userData.full_name) {
+                        fullNameField.value = userData.full_name;
+                        fullNameField.classList.add('auto-filled');
+                    }
+
+                    if (userData.mobile) {
+                        mobileField.value = userData.mobile;
+                        mobileField.classList.add('auto-filled');
+                    }
+
+                    console.log('User data populated:', userData);
+                } else {
+                    console.log('No user data found or error fetching data');
+                }
+            }
+        }
+
+        // Function to load current user's order data
+        function loadCurrentUserOrderData() {
+            const currentUser = getCurrentUserEmail();
+            console.log('Loading order data for user:', currentUser);
+            
+            // Try user-specific key first
+            let orderData = localStorage.getItem(`currentOrder_${currentUser}`);
+            
+            // If not found, try generic key (backward compatibility)
+            if (!orderData) {
+                orderData = localStorage.getItem('currentOrderData');
+            }
+            
+            if (orderData) {
+                try {
+                    const parsedData = JSON.parse(orderData);
+                    console.log('Loaded order data:', parsedData);
+                    
+                    // Verify this is the current user's data
+                    if (parsedData.userEmail && parsedData.userEmail !== currentUser) {
+                        console.warn('Order data belongs to different user, clearing...');
+                        localStorage.removeItem('currentOrderData');
+                        return null;
+                    }
+                    
+                    return parsedData;
+                } catch (e) {
+                    console.error('Error parsing order data:', e);
+                    return null;
+                }
+            }
+            
+            return null;
+        }
+
+        // Function to display order summary
+        function displayOrderSummary() {
+            const orderData = loadCurrentUserOrderData();
+            
+            if (!orderData) {
+                console.error('No order data found for current user');
+                document.getElementById('item-list').innerHTML = 
+                    '<div style="color: #f44336; text-align: center; padding: 20px;">No order data found. Please go back to your cart.</div>';
+                setTimeout(() => {
+                    window.location.href = 'shop.html';
+                }, 3000);
+                return;
+            }
+            
+            // Update summary amounts
+            document.getElementById('items-count').textContent = `${orderData.items} items`;
+            document.getElementById('subtotal').textContent = `₹${orderData.subtotal.toLocaleString()}`;
+            document.getElementById('discount').textContent = `-₹${orderData.discount.toLocaleString()}`;
+            document.getElementById('shipping').textContent = `₹${orderData.shipping}`;
+            document.getElementById('total-amount').textContent = `₹${orderData.grandTotal.toLocaleString()}`;
+            
+            // Display cart items
+            const itemsList = document.getElementById('item-list');
+            if (orderData.cartItems && orderData.cartItems.length > 0) {
+                let itemsHTML = '';
+                orderData.cartItems.forEach(item => {
+                    itemsHTML += `
+                        <div class="cart-item">
+                            ${item.image ? `<img src="${item.image}" alt="${item.name}" class="item-image">` : '<div class="item-image"></div>'}
+                            <div class="item-details">
+                                <div class="item-name">${item.name}</div>
+                                ${item.brand ? `<div class="item-brand">${item.brand}</div>` : ''}
+                                <div class="item-qty">Qty: ${item.quantity}</div>
+                            </div>
+                            <div class="item-price">
+                                <div class="item-total">₹${item.total.toLocaleString()}</div>
+                                ${item.oldPrice && item.oldPrice > item.price ? 
+                                    `<div class="item-old-price">₹${(item.oldPrice * item.quantity).toLocaleString()}</div>` : ''}
+                            </div>
+                        </div>
+                    `;
+                });
+                itemsList.innerHTML = itemsHTML;
+            } else {
+                itemsList.innerHTML = '<div style="color: #888; text-align: center; padding: 20px;">No items found in cart.</div>';
+            }
+            
+            console.log('Order summary updated for user:', getCurrentUserEmail());
+        }
+
+        // Function to save address data
+        function saveAddressData(formData) {
+            const addressData = {
+                fullName: formData.get('fullName'),
+                mobile: formData.get('mobile'),
+                email: formData.get('email'),
+                address: formData.get('address'),
+                area: formData.get('area'),
+                city: formData.get('city'),
+                state: formData.get('state'),
+                pincode: formData.get('pincode'),
+                landmark: formData.get('landmark'),
+                addressType: formData.get('addressType'),
+                timestamp: new Date().toISOString()
+            };
+            
+            const userEmail = getCurrentUserEmail();
+            localStorage.setItem(`selectedAddress_${userEmail}`, JSON.stringify(addressData));
+            localStorage.setItem('selectedAddress', JSON.stringify(addressData)); // For backward compatibility
+            localStorage.setItem('addressData', JSON.stringify(addressData)); // For backward compatibility
+            
+            console.log('Address data saved:', addressData);
+            return addressData;
+        }
+
+        // Function to proceed to payment
+        function proceedToPayment() {
+            console.log('Proceeding from address to payment...');
+            
+            // Ensure we still have valid order data
+            const orderData = loadCurrentUserOrderData();
+            if (!orderData) {
+                alert('Order data not found. Please go back to your cart.');
+                window.location.href = 'shop.html';
+                return;
+            }
+            
+            console.log('Address confirmed, redirecting to payment page');
+            window.location.href = 'payment.html';
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', async function() {
+            console.log('Address page loaded');
+            
+            // Load and display order summary
+            displayOrderSummary();
+            
+            // Populate user fields with data from database
+            await populateUserFields();
+            
+            // Handle form submission
+            const addressForm = document.getElementById('addressForm');
+            addressForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Validate form
+                const formData = new FormData(this);
+                const requiredFields = ['fullName', 'mobile', 'address', 'area', 'city', 'state', 'pincode'];
+                let isValid = true;
+                
+                for (let field of requiredFields) {
+                    if (!formData.get(field) || formData.get(field).trim() === '') {
+                        isValid = false;
+                        document.getElementById(field).focus();
+                        alert(`Please fill in the ${field.replace(/([A-Z])/g, ' $1').toLowerCase()} field.`);
+                        break;
+                    }
+                }
+                
+                // Validate mobile number
+                const mobile = formData.get('mobile');
+                if (mobile && !/^[0-9]{10}$/.test(mobile)) {
+                    isValid = false;
+                    alert('Please enter a valid 10-digit mobile number.');
+                    document.getElementById('mobile').focus();
+                }
+                
+                // Validate pincode
+                const pincode = formData.get('pincode');
+                if (pincode && !/^[0-9]{6}$/.test(pincode)) {
+                    isValid = false;
+                    alert('Please enter a valid 6-digit pincode.');
+                    document.getElementById('pincode').focus();
+                }
+                
+                if (isValid) {
+                    // Save address data
+                    saveAddressData(formData);
+                    
+                    // Proceed to payment
+                    proceedToPayment();
+                }
+            });
+        });
+
+        // Clear old data function (optional)
+        function clearOldOrderData() {
+            const currentUser = getCurrentUserEmail();
+            Object.keys(localStorage).forEach(key => {
+                if (key.startsWith('currentOrder_') && key !== `currentOrder_${currentUser}`) {
+                    localStorage.removeItem(key);
+                    console.log('Removed old order data:', key);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Broadway&display=swap');
+    @font-face {
+      font-family: 'Mistral';
+      src: local('Mistral'), url('https://fonts.cdnfonts.com/s/14604/Mistral.woff') format('woff');
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Californian FB';
+      src: local('Californian FB'), url('https://fonts.cdnfonts.com/s/17438/CalifornianFB.woff') format('woff');
+      font-display: swap;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: radial-gradient(ellipse at 60% 40%, #f8e7ff 0%, #e3eafc 100%);
+      min-height: 100vh;
+      color: #222;
+    }
+    .admin-container {
+      display: flex;
+      min-height: 100vh;
+    }
+    .sidebar {
+      width: 220px;
+      background: #232b32;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 100vh;
+      box-shadow: 2px 0 12px rgba(0,0,0,0.04);
+    }
+    .sidebar .brand {
+      font-size: 1.5em;
+      font-weight: bold;
+      letter-spacing: 2px;
+      padding: 32px 0 24px 0;
+      text-align: center;
+      color: #fff;
+      background: none;
+      font-family: 'Mistral', cursive, sans-serif;
+    }
+    .sidebar nav {
+      flex: 1;
+    }
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .sidebar li {
+      margin: 0;
+    }
+    .sidebar a {
+      display: block;
+      padding: 16px 32px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 1.08em;
+      border-left: 4px solid transparent;
+      transition: background 0.15s, border-color 0.15s;
+      font-family: 'Californian FB', serif;
+    }
+    .sidebar a.active,
+    .sidebar a:hover {
+      background: #3a4150;
+      border-left: 4px solid #a278b5;
+      color: #fff;
+    }
+    .sidebar .bottom {
+      padding: 24px 0 16px 0;
+      text-align: center;
+      font-size: 0.95em;
+      color: #bbb;
+      background: none;
+    }
+    .main-content {
+      flex: 1;
+      padding: 48px 40px 32px 40px;
+      background: transparent;
+      min-height: 100vh;
+    }
+    .welcome-title {
+      font-size: 2em;
+      font-weight: bold;
+      margin-bottom: 8px;
+      color: #4f157e;
+      font-family: 'Showcard Gothic', Broadway, cursive, sans-serif;
+    }
+    .welcome-desc {
+      font-size: 1.1em;
+      margin-bottom: 36px;
+      color: #444;
+    }
+    .dashboard {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+      justify-content: center; /* changed from flex-start to center */
+      margin-bottom: 32px;
+      margin-top: 32px; /* optional: adds space from welcome message */
+    }
+    .card {
+      flex: 1 1 260px;
+      min-width: 260px;
+      max-width: 340px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(163, 191, 250, 0.09);
+      padding: 32px 24px 28px 24px;
+      text-align: center;
+      position: relative;
+      transition: transform .2s, box-shadow .2s;
+      cursor: pointer;
+      border-top: 6px solid #a278b5;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.03);
+      box-shadow: 0 8px 24px rgba(163,191,250,0.18);
+      border-top: 6px solid #4f157e;
+    }
+    .card h2 {
+      margin-bottom: 10px;
+      font-size: 1.25em;
+      color: #4f157e;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .card p {
+      color: #555;
+      font-size: 1em;
+      margin-bottom: 0;
+    }
+    .card .icon {
+      font-size: 2.2em;
+      margin-bottom: 10px;
+    }
+    @media (max-width: 900px) {
+      .dashboard { flex-direction: column; gap: 18px; }
+      .main-content { padding: 32px 10px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="admin-container">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">Calm &amp; Charm</div>
+        <nav>
+          <ul>
+            <li><a href="admin.html" class="active">Dashboard</a></li>
+            <li><a href="shopp.html">Shop</a></li>
+            <li><a href="querries.html">Querries</a></li>
+            <li><a href="logout.php" id="logoutLink">Logout</a></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="bottom">
+        &copy; 2024 Calm &amp; Charm.<br>All Rights Reserved.
+      </div>
+    </aside>
+    <main class="main-content">
+      <div class="welcome-title">Welcome, Admin!</div>
+      <div class="welcome-desc">
+        Here you can manage the content and settings of the Calm &amp; Charm website.<br>
+        Use the navigation on the left to access different sections.
+      </div>
+      <div class="dashboard">
+        <div class="card" onclick="window.location.href='categories.html'" style="cursor:pointer;">
+          <div class="icon">📂</div>
+          <h2>Category Management</h2>
+          <p>Create, edit or delete item categories.</p>
+          <a href="category.html" onclick="event.stopPropagation();">Manage Categories</a>
+        </div>
+
+        <div class="card" onclick="window.location.href='products.html'" style="cursor:pointer;">
+          <div class="icon">📦</div>
+          <h2>Product Management</h2>
+          <p>Add new products or update existing ones.</p>
+          <a href="productmanagement.html" onclick="event.stopPropagation();">Manage Products</a>
+        </div>
+
+        <div class="card" onclick="window.location.href='orders.html'" style="cursor:pointer;">
+          <div class="icon">🧾</div>
+          <h2>View Orders</h2>
+          <p>Monitor recent orders and update statuses.</p>
+          <a href="order.html" onclick="event.stopPropagation();">View Orders</a>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script>
+document.getElementById('logoutLink').addEventListener('click', function(e) {
+    e.preventDefault();
+    // Optionally clear session/local storage
+    // localStorage.clear(); sessionStorage.clear();
+
+    // Redirect to login page and prevent back navigation
+    window.location.replace('ex.html');
+});
+  </script>
+  <script>
+if (window.location.pathname.endsWith('ex.html')) {
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+        history.go(1);
+    };
+}
+</script>
+</body>
+</html>

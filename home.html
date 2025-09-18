@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Calm and Charm</title>
+  <link rel="stylesheet" href="home.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #fff;
+      margin: 0;
+      padding: 0;
+      color: #4f1869;
+    }
+    header {
+      background: #f8e6ef;
+      padding: 30px 0 10px 0;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 2.5em;
+      color: #7f2c74;
+      letter-spacing: 2px;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 28px;
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+      position: relative;
+    }
+    nav a {
+      text-decoration: none;
+      color: #7f2c74;
+      font-weight: bold;
+      font-size: 1.1em;
+      transition: color 0.2s;
+    }
+    nav a:hover {
+      color: #cc6699;
+    }
+    nav a.active {
+      color: #fff !important;
+      background: #4f1869 !important;
+      border-radius: 6px;
+      padding: 6px 18px;
+      box-shadow: 0 2px 8px #d1c4e9;
+    }
+    .hero {
+      background: #fde6f2 url('lakme.gif') center/cover no-repeat;
+      min-height: 1100px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      position: relative;
+      transition: background-image 1s ease-in-out;
+    }
+    .hero h2 {
+      font-size: 2.8em;
+      color: #7f2c74;
+      margin-bottom: 10px;
+      background: rgba(234, 191, 191, 0.7);
+      display: inline-block;
+      padding: 10px 30px;
+      border-radius: 10px;
+    }
+    .hero p {
+      font-size: 1.3em;
+      color: #4f1869;
+      background: rgba(237, 179, 179, 0.6);
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 8px;
+    }
+    .categories {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 40px 0 20px 0;
+      flex-wrap: wrap;
+    }
+    .category {
+      text-align: center;
+    }
+    .category img {
+      width: 100px;
+      height: 100px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #f8e6ef;
+      box-shadow: 0 2px 8px #eee;
+      margin-bottom: 10px;
+    }
+    .category span {
+      display: block;
+      font-size: 1.1em;
+      color: #7f2c74;
+      margin-top: 5px;
+    }
+    .products-section {
+      padding: 40px 0 20px 0;
+      background: #eecfcf;
+    }
+    .products-section h3 {
+      text-align: center;
+      color: #7f2c74;
+      font-size: 2em;
+      margin-bottom: 30px;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 16px #eee;
+      padding: 20px;
+      text-align: center;
+      transition: box-shadow 0.2s;
+    }
+    .product-card:hover {
+      box-shadow: 0 4px 24px #ccc;
+    }
+    .product-card img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+    .product-title {
+      font-size: 1.1em;
+      color: #4f1869;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .product-price {
+      color: #cc6699;
+      font-size: 1.1em;
+      margin-bottom: 6px;
+    }
+    .product-rating {
+      color: #f7b731;
+      font-size: 1em;
+      margin-bottom: 8px;
+    }
+    footer {
+      background: #f8e6ef;
+      text-align: center;
+      padding: 20px;
+      font-size: 1em;
+      color: #7f2c74;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Calm and Charm</h1>
+  </header>
+
+  <nav style="display: flex; justify-content: center; align-items: center; gap: 28px; background: #fff; border-bottom: 1px solid #eee; padding: 10px 0; position: relative;">
+  <a href="home.html" class="active">Home</a>
+  <a href="shopp.html">Shop</a>
+  <a href="orders.html">Orders</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <button id="logoutBtn" style="position: absolute; right: 30px; background:#cc6699; color:#fff; border:none; border-radius:6px; padding:8px 22px; font-weight:bold; font-size:1em; cursor:pointer;">Logout</button>
+</nav>
+
+  <div class="hero">
+  
+    <!-- You can add buttons here if you want -->
+  </div>
+
+  <div class="categories">
+    <div class="category">
+      <img src="lipgloss.png" alt="Lips Gloss">
+      <span>Lips Gloss</span>
+    </div>
+    <div class="category">
+      <img src="moisturizer.png" alt="Moisturizer">
+      <span>Moisturizer</span>
+    </div>
+    <div class="category">
+      <img src="eyeliner.png" alt="Eyeliner">
+      <span>Eyeliner</span>
+    </div>
+    <div class="category">
+      <img src="serum.png" alt="Serum">
+      <span>Serum</span>
+    </div>
+    <div class="category">
+      <img src="cleanser.jpg" alt="Cleanser">
+      <span>Cleanser</span>
+    </div>
+    <div class="category">
+      <img src="perfume.jpg" alt="Perfume">
+      <span>Perfume</span>
+    </div>
+  </div>
+
+  <div class="products-section">
+    <h3>Hand Picked Products</h3>
+    <div class="products">
+      <div class="product-card">
+        <img src="foundation1.jpg" alt="Flawless Foundation">
+        <div class="product-title">Flawless Foundation</div>
+        <div class="product-price">$10.00</div>
+        <div class="product-rating">★★★★★</div>
+      </div>
+      <div class="product-card">
+        <img src="foundation2.jpg" alt="Premium Foundation">
+        <div class="product-title">Premium Foundation</div>
+        <div class="product-price">$15.00</div>
+        <div class="product-rating">★★★★☆</div>
+      </div>
+      <div class="product-card">
+        <img src="foundation3.jpg" alt="Active Foundation">
+        <div class="product-title">Active Foundation</div>
+        <div class="product-price">$12.00</div>
+        <div class="product-rating">★★★★★</div>
+      </div>
+      <div class="product-card">
+        <img src="lippgloss.jpg" alt="Liquid Lip Gloss">
+        <div class="product-title">Liquid Lip Gloss</div>
+        <div class="product-price">$16.00</div>
+        <div class="product-rating">★★★★☆</div>
+      </div>
+      <div class="product-card">
+        <img src="cream.jpg" alt="Natural Cream">
+        <div class="product-title">Natural Cream</div>
+        <div class="product-price">$8.00</div>
+        <div class="product-rating">★★★★☆</div>
+      </div>
+      <div class="product-card">
+        <img src="lipstick.jpg" alt="Lipstick">
+        <div class="product-title">Lipstick</div>
+        <div class="product-price">$9.00</div>
+        <div class="product-rating">★★★★★</div>
+      </div>
+      <div class="product-card">
+        <img src="eyeshadow.jpg" alt="Eyeshadow">
+        <div class="product-title">Eyeshadow</div>
+        <div class="product-price">$7.00</div>
+        <div class="product-rating">★★★★☆</div>
+      </div>
+      <div class="product-card">
+        <img src="spray.jpg" alt="Perfume Spray">
+        <div class="product-title">Perfume Spray</div>
+        <div class="product-price">$11.00</div>
+        <div class="product-rating">★★★★★</div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Calm and Charm. All rights reserved.</p>
+  </footer>
+
+  <script>
+const bgImages = [
+  'lakme.gif',
+  'lfoundation.jpg',
+  'loreal.jpg',
+  'lserum.jpg'
+];
+let idx = 0;
+const hero = document.querySelector('.hero');
+hero.style.backgroundImage = `url('${bgImages[0]}')`;
+
+setInterval(() => {
+  idx = (idx + 1) % bgImages.length;
+  hero.style.backgroundImage = `url('${bgImages[idx]}')`;
+}, 3000); // Change every 4 seconds
+</script>
+<script>
+document.getElementById('logoutBtn').addEventListener('click', function(e) {
+    // Clear sessionStorage/localStorage if used for login
+    // localStorage.clear(); sessionStorage.clear();
+
+    // Redirect to login.html and prevent back navigation
+    window.location.replace('ex.html');
+});
+
+// Prevent back navigation from login page
+if (window.location.pathname.endsWith('ex.html')) {
+    history.pushState(null, null, location.href);
+    window.onpopstate = function () {
+        history.go(1);
+    };
+}
+</script>
+<script>
+  // Place this at the top or bottom of your home.html or shopp.html
+  const params = new URLSearchParams(window.location.search);
+  const email = params.get('email');
+  if (email) {
+    localStorage.setItem('currentUser', email);
+  }
+</script>
+
+</body>
+</html>

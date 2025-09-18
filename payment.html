@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Choose payment method</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      background: #fafbfc;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #222;
+    }
+    .payment-container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 16px 0 16px;
+      display: flex;
+      gap: 36px;
+      min-height: 100vh;
+      flex-wrap: wrap;
+    }
+    .payment-methods {
+      flex: 1.2;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.07);
+      padding: 32px 0 32px 0;
+      min-width: 320px;
+      max-width: 370px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .payment-methods h2 {
+      font-size: 2.2em;
+      font-weight: 700;
+      margin-bottom: 8px;
+      margin-top: 0;
+      padding-left: 32px;
+    }
+    .payment-methods-options {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .method-option {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 18px 32px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-size: 1.08em;
+    }
+    .method-option.selected, .method-option:hover {
+      background: #f9e6f2;
+    }
+    .method-icon {
+      font-size: 1.4em;
+      width: 32px;
+      text-align: center;
+    }
+    .method-label {
+      font-weight: 500;
+    }
+    .method-desc {
+      color: #888;
+      font-size: 0.98em;
+      margin-left: 4px;
+    }
+    .payment-details {
+      flex: 2;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 2px 18px rgba(0,0,0,0.07);
+      padding: 32px 32px 32px 32px;
+      min-width: 320px;
+      max-width: 600px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .qr-section {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .qr-code {
+      width: 110px;
+      height: 110px;
+      background: #eee;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5em;
+      color: #bbb;
+      margin-right: 8px;
+    }
+    .qr-info {
+      flex: 1;
+    }
+    .qr-title {
+      font-weight: 600;
+      font-size: 1.15em;
+      margin-bottom: 6px;
+    }
+    .qr-apps {
+      margin: 8px 0 0 0;
+      display: flex;
+      gap: 10px;
+    }
+    .qr-apps img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid #eee;
+      padding: 2px;
+    }
+    .scan-btn {
+      width: 100%;
+      padding: 16px 0;
+      background: #e5006d;
+      color: #fff;
+      font-size: 1.15em;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      margin: 18px 0 10px 0;
+      cursor: pointer;
+      transition: background 0.2s;
+      letter-spacing: 1px;
+    }
+    .scan-btn:hover {
+      background: #b80054;
+    }
+    .or-divider {
+      text-align: center;
+      color: #aaa;
+      margin: 18px 0 8px 0;
+      position: relative;
+    }
+    .or-divider:before, .or-divider:after {
+      content: "";
+      display: inline-block;
+      width: 40%;
+      height: 1px;
+      background: #eee;
+      vertical-align: middle;
+      margin: 0 8px;
+    }
+    .upi-list {
+      margin-top: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .upi-option {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.08em;
+      padding: 8px 0;
+    }
+    .upi-option input[type="radio"] {
+      accent-color: #e5006d;
+      width: 18px;
+      height: 18px;
+    }
+    .upi-option img {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #fff;
+      border: 1px solid #eee;
+      padding: 2px;
+    }
+    .cod-box {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      padding: 28px 18px 24px 18px;
+      margin-top: 12px;
+      max-width: 430px;
+    }
+    .cod-title {
+      font-size: 1.35em;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #12223a;
+    }
+    .cod-info {
+      margin: 18px 0 0 0;
+      font-size: 1.08em;
+      color: #222;
+    }
+    .switch-upi:hover {
+      text-decoration: underline;
+    }
+    .price-summary {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+    .total-row {
+      font-weight: bold;
+      font-size: 1.1em;
+      border-top: 1px solid #ddd;
+      padding-top: 8px;
+      margin-top: 12px;
+    }
+    @media (max-width: 900px) {
+      .payment-container {
+        flex-direction: column;
+        gap: 24px;
+      }
+      .payment-methods, .payment-details {
+        max-width: 100%;
+      }
+      .payment-details {
+        padding: 24px 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="payment-container">
+    <div class="payment-methods">
+      <h2>Choose payment method</h2>
+      <div class="payment-methods-options">
+        <div class="method-option selected" id="upi-option">
+          <span class="method-icon">🏦</span>
+          <span>
+            <span class="method-label">UPI</span>
+            <span class="method-desc">Google Pay, PhonePe, Paytm & more</span>
+          </span>
+        </div>
+        <div class="method-option" id="cod-option">
+          <span class="method-icon">🧾</span>
+          <span>
+            <span class="method-label">Cash on delivery</span>
+            <span class="method-desc">Pay at your doorstep</span>
+          </span>
+        </div>
+      </div>
+    </div>
+    <div class="payment-details">
+      <!-- Price Summary Section -->
+      <div class="price-summary" id="price-summary">
+        <h3 style="margin: 0 0 16px 0; font-size: 1.2em;">Order Summary</h3>
+        <div class="price-row">
+          <span>Subtotal:</span>
+          <span id="subtotal">₹0</span>
+        </div>
+        <div class="price-row">
+          <span>Discount:</span>
+          <span id="discount" style="color: green;">-₹0</span>
+        </div>
+        <div class="price-row">
+          <span>Shipping:</span>
+          <span id="shipping">₹49</span>
+        </div>
+        <div class="price-row total-row">
+          <span>Total Amount:</span>
+          <span id="total-amount">₹0</span>
+        </div>
+      </div>
+
+      <div id="upi-details">
+        <div class="qr-section">
+          <div class="qr-code">
+            <!-- Placeholder for QR code -->
+            <span>QR</span>
+          </div>
+          <div class="qr-info">
+            <div class="qr-title">Scan QR Code</div>
+            <div>Use any UPI app on your phone</div>
+            <div class="qr-apps">
+              <img src="gpay.png" alt="Google Pay" title="Google Pay">
+              <img src="phonepe.png" alt="PhonePe" title="PhonePe">
+              <img src="paytm.png" alt="Paytm" title="Paytm">
+              <img src="upi.png" alt="UPI" title="UPI">
+            </div>
+          </div>
+        </div>
+        <button class="scan-btn" id="upi-scan-btn">Scan & Pay ₹0</button>
+        <div class="or-divider">or</div>
+        <div class="upi-list">
+          <label class="upi-option">
+            <input type="radio" name="upi" checked>
+            <img src="gpay.png" alt="Google Pay"> Google Pay
+          </label>
+          <label class="upi-option">
+            <input type="radio" name="upi">
+            <img src="phonepe.png" alt="PhonePe"> PhonePe
+          </label>
+          <label class="upi-option">
+            <input type="radio" name="upi">
+            <img src="paytm.png" alt="Paytm"> Paytm
+          </label>
+          <label class="upi-option">
+            <input type="radio" name="upi">
+            <img src="upi.png" alt="Other UPI"> Other UPI
+          </label>
+        </div>
+      </div>
+      <div id="cod-details" style="display:none;">
+        <div class="cod-box">
+          <div class="cod-title">Pay at your doorstep</div>
+          <hr>
+          <div class="cod-info">
+            <b>A ₹10</b> non-refundable fee is charged to help cover handling costs for cash on delivery orders.
+            <span class="switch-upi" style="color:#e5006d;cursor:pointer;"> Switch to UPI</span>
+          </div>
+          <button class="scan-btn" id="cod-place-btn" style="margin-top:24px;">Place Order ₹0</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+// Global payment amounts object
+window.paymentAmounts = {
+  subtotal: 0,
+  discount: 0,
+  shipping: 49,
+  upiTotal: 0,
+  codTotal: 0
+};
+
+// Function to get current user email
+function getCurrentUserEmail() {
+  // Check multiple locations for user email in order of preference
+  let email = null;
+  
+  // 1. Check URL parameter first (most recent)
+  const urlParams = new URLSearchParams(window.location.search);
+  email = urlParams.get('email');
+  
+  // 2. Check localStorage
+  if (!email) {
+    email = localStorage.getItem('currentUser') || localStorage.getItem('currentUserEmail');
+  }
+  
+  // 3. Check sessionStorage
+  if (!email) {
+    email = sessionStorage.getItem('currentUserEmail') || sessionStorage.getItem('currentUser');
+  }
+  
+  // 4. Try to get from any existing order data
+  if (!email) {
+    const orderKeys = Object.keys(localStorage).filter(key => key.startsWith('currentOrder_'));
+    if (orderKeys.length > 0) {
+      const latestOrderKey = orderKeys[0];
+      const orderData = JSON.parse(localStorage.getItem(latestOrderKey));
+      if (orderData && orderData.userEmail) {
+        email = orderData.userEmail;
+      }
+    }
+  }
+  
+  // 5. Last resort - check if there's a pattern in localStorage
+  if (!email) {
+    const cartKeys = Object.keys(localStorage).filter(key => key.startsWith('cart_'));
+    if (cartKeys.length > 0) {
+      email = cartKeys[0].replace('cart_', '');
+    }
+  }
+  
+  const finalEmail = email || 'guest';
+  console.log('getCurrentUserEmail() returning:', finalEmail);
+  return finalEmail;
+}
+
+// Function to clear cart from database
+async function clearCartFromDatabase() {
+  try {
+    const userEmail = getCurrentUserEmail();
+    console.log('Attempting to clear cart for user:', userEmail);
+    
+    const requestData = {
+      email: userEmail,
+      action: 'clear_cart'
+    };
+    
+    console.log('Sending request with data:', requestData);
+    
+    const response = await fetch('clear_cart.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+      },
+      body: JSON.stringify(requestData)
+    });
+    
+    console.log('Response status:', response.status);
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status} - ${response.statusText}`);
+    }
+    
+    const contentType = response.headers.get('Content-Type');
+    if (!contentType || !contentType.includes('application/json')) {
+      const textResponse = await response.text();
+      console.error('Non-JSON response received:', textResponse);
+      throw new Error('Server returned non-JSON response: ' + textResponse);
+    }
+    
+    const result = await response.json();
+    console.log('Clear cart response:', result);
+    
+    if (result.status === 'success') {
+      console.log('Cart cleared from database successfully:', result.message);
+      console.log('Items cleared:', result.cleared_items || 'unknown');
+      return true;
+    } else {
+      console.error('Error clearing cart from database:', result.message);
+      if (result.debug) {
+        console.error('Debug info:', result.debug);
+      }
+      return false;
+    }
+  } catch (error) {
+    console.error('Network/parsing error clearing cart from database:', error);
+    return false;
+  }
+}
+
+// Function to calculate and update prices
+function updatePaymentPrices() {
+  console.log('=== Payment Price Calculation Debug ===');
+  
+  const userEmail = getCurrentUserEmail();
+  
+  // Method 1: Try to get order data directly from shop.js
+  const orderData = JSON.parse(localStorage.getItem('currentOrder_' + userEmail) || 'null');
+  console.log('Order data from shop:', orderData);
+  
+  // Method 2: Try to get simple grand total
+  const simpleTotal = localStorage.getItem('cartGrandTotal');
+  console.log('Simple total from shop:', simpleTotal);
+  
+  let total = 0, discount = 0, shipping = 49, grand = 0;
+  
+  if (orderData) {
+    // Use data calculated by shop.js
+    total = orderData.subtotal || 0;
+    discount = orderData.discount || 0;
+    shipping = orderData.shipping || 49;
+    grand = orderData.grandTotal || 0;
+    console.log('Using order data from shop.js');
+  } else if (simpleTotal && !isNaN(parseFloat(simpleTotal))) {
+    // Use simple total and reverse engineer
+    grand = parseFloat(simpleTotal);
+    total = grand - 49; // Assume shipping was 49
+    shipping = grand > 0 ? 49 : 0;
+    discount = 0;
+    console.log('Using simple total, reverse engineered values');
+  } else {
+    // Method 3: Calculate from cart data (fallback)
+    console.log('Fallback: Calculating from cart data');
+    const cartSelection = JSON.parse(localStorage.getItem('cartSelection_' + userEmail)) || [];
+    const cartQuantities = JSON.parse(localStorage.getItem('cartQuantities_' + userEmail)) || {};
+    const products = JSON.parse(localStorage.getItem('products')) || [];
+    
+    console.log('Cart selection:', cartSelection);
+    console.log('Cart quantities:', cartQuantities);
+    console.log('Products data:', products);
+    
+    // Calculate totals
+    cartSelection.forEach(id => {
+      const p = products.find(x => x.id === id);
+      if (!p) {
+        console.log(`Product not found for ID: ${id}`);
+        return;
+      }
+      const qty = cartQuantities[id] || 1;
+      total += p.price * qty;
+      if (p.oldPrice && p.oldPrice > p.price) {
+        discount += (p.oldPrice - p.price) * qty;
+      }
+      console.log(`Product: ${p.name || 'Unknown'}, Price: ${p.price}, Qty: ${qty}`);
+    });
+    
+    shipping = total > 0 ? 49 : 0;
+    grand = total - discount + shipping;
+  }
+  
+  console.log('Final calculated values:');
+  console.log('Subtotal:', total);
+  console.log('Discount:', discount);
+  console.log('Shipping:', shipping);
+  console.log('Grand total:', grand);
+  
+  // For COD, add ₹10 extra fee
+  let codGrand = grand + (grand > 0 ? 10 : 0);
+  
+  // Update price summary
+  document.getElementById('subtotal').textContent = `₹${Math.max(0, total).toLocaleString()}`;
+  document.getElementById('discount').textContent = `-₹${Math.max(0, discount).toLocaleString()}`;
+  document.getElementById('shipping').textContent = `₹${Math.max(0, shipping).toLocaleString()}`;
+  document.getElementById('total-amount').textContent = `₹${Math.max(0, grand).toLocaleString()}`;
+  
+  // Update button texts
+  const scanBtn = document.getElementById('upi-scan-btn');
+  const codBtn = document.getElementById('cod-place-btn');
+  
+  if (grand > 0) {
+    scanBtn.textContent = `Scan & Pay ₹${grand.toLocaleString()}`;
+    codBtn.textContent = `Place Order ₹${codGrand.toLocaleString()}`;
+  } else {
+    scanBtn.textContent = 'Scan & Pay ₹0';
+    codBtn.textContent = 'Place Order ₹10';
+    
+    // Show warning if no amount found
+    const existingWarning = document.querySelector('.payment-warning');
+    if (!existingWarning) {
+      const warning = document.createElement('div');
+      warning.className = 'payment-warning';
+      warning.style.cssText = 'background:#ffebee;color:#c62828;padding:12px;border-radius:8px;margin:10px 0;text-align:center;';
+      warning.innerHTML = '⚠️ No order data found. Please go back to shop and try again.';
+      document.querySelector('.price-summary').appendChild(warning);
+    }
+  }
+  
+  // Store the amounts for use in other functions
+  window.paymentAmounts = {
+    subtotal: total,
+    discount: discount,
+    shipping: shipping,
+    upiTotal: grand,
+    codTotal: codGrand
+  };
+  
+  console.log('=== End Debug ===');
+}
+
+// Function to save delivery address to database
+async function saveDeliveryAddress(addressData) {
+  try {
+    console.log('Saving delivery address to database:', addressData);
+    
+    // Prepare data for database insertion
+    const deliveryData = {
+      email: addressData.email || getCurrentUserEmail(),
+      full_name: addressData.fullName,
+      mobile_number: addressData.mobile,
+      house_building_company: addressData.address,
+      area_locality: addressData.area,
+      city: addressData.city,
+      state: addressData.state,
+      pincode: addressData.pincode,
+      landmark: addressData.landmark || '',
+      address_type: addressData.addressType || 'home'
+    };
+    
+    console.log('Prepared delivery data:', deliveryData);
+    
+    const response = await fetch('save_delivery_address.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(deliveryData)
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      console.log('Delivery address saved successfully:', result.delivery_id);
+      return {
+        success: true,
+        deliveryId: result.delivery_id,
+        data: result.data
+      };
+    } else {
+      throw new Error(result.error || 'Unknown error occurred');
+    }
+    
+  } catch (error) {
+    console.error('Error saving delivery address:', error);
+    return {
+      success: false,
+      error: error.message
+    };
+  }
+}
+
+// Add this debug function to your payment.html to check cart items structure
+function debugCartItems() {
+  const currentUser = getCurrentUserEmail();
+  const orderData = JSON.parse(localStorage.getItem(`currentOrder_${currentUser}`) || '{}');
+  
+  console.log('=== CART ITEMS DEBUG ===');
+  console.log('Order data:', orderData);
+  console.log('Cart items:', orderData.cartItems);
+  
+  if (orderData.cartItems && orderData.cartItems.length > 0) {
+    orderData.cartItems.forEach((item, index) => {
+      console.log(`Item ${index}:`, item);
+      console.log(`- Has ID: ${item.id ? 'YES' : 'NO'}`);
+      console.log(`- Has name: ${item.name ? 'YES' : 'NO'}`);
+      console.log(`- Has price: ${item.price ? 'YES' : 'NO'}`);
+      console.log(`- Has quantity: ${item.quantity ? 'YES' : 'NO'}`);
+      console.log(`- Has image: ${item.image ? 'YES' : 'NO'}`);
+    });
+  } else {
+    console.log('No cart items found!');
+  }
+  console.log('=== END DEBUG ===');
+}
+
+// Updated saveOrderToDatabase function with better cart items handling
+async function saveOrderToDatabase(orderData, paymentData) {
+  try {
+    console.log('Saving order to database...', orderData);
+    
+    // Debug cart items structure
+    debugCartItems();
+    
+    // Prepare order name from cart items
+    let orderName = 'Order Items';
+    let cartItems = [];
+    
+    // Check if we have proper cart items
+    if (orderData.cartItems && orderData.cartItems.length > 0) {
+      // Cart items already exist - use them
+      cartItems = orderData.cartItems;
+      orderName = cartItems.map(item => item.name || 'Unknown Item').join(', ');
+    } else {
+      // Fallback: reconstruct cart items from localStorage
+      console.log('No cart items found, reconstructing from localStorage...');
+      
+      const currentUser = getCurrentUserEmail();
+      const cartSelection = JSON.parse(localStorage.getItem(`cartSelection_${currentUser}`) || '[]');
+      const cartQuantities = JSON.parse(localStorage.getItem(`cartQuantities_${currentUser}`) || '{}');
+      const products = JSON.parse(localStorage.getItem('products') || '[]');
+      
+      console.log('Reconstructing from:', { cartSelection, cartQuantities, products: products.length });
+      
+      cartItems = cartSelection.map(productId => {
+        const product = products.find(p => p.id === productId);
+        if (product) {
+          return {
+            id: product.id,
+            name: product.name,
+            price: product.price,
+            quantity: cartQuantities[productId] || 1,
+            image: product.image || product.img || null
+          };
+        }
+        return null;
+      }).filter(item => item !== null);
+      
+      console.log('Reconstructed cart items:', cartItems);
+      
+      if (cartItems.length > 0) {
+        orderName = cartItems.map(item => item.name).join(', ');
+      }
+    }
+    
+    // Truncate order name if too long
+    const truncatedOrderName = orderName.length > 255 ? orderName.substring(0, 252) + '...' : orderName;
+    
+    const orderPayload = {
+      email: orderData.userEmail,
+      order_name: truncatedOrderName,
+      totalamt: orderData.grandTotal,
+      order_status: 'confirmed',
+      payment_method: paymentData.method,
+      payment_status: paymentData.status,
+      order_date: new Date().toISOString(),
+      delivery_id: paymentData.deliveryId,
+      items: cartItems // Use the properly structured cart items
+    };
+    
+    console.log('Final order payload:', orderPayload);
+    console.log('Items being sent:', cartItems);
+    
+    const response = await fetch('save_order.php', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(orderPayload)
+    });
+    
+    if (!response.ok) {
+      throw new Error(`HTTP error! status: ${response.status}`);
+    }
+    
+    const result = await response.json();
+    
+    if (result.success) {
+      console.log('Order saved successfully:', result.order_id);
+      console.log('Debug saved order:', result.debug_saved_order);
+      return {
+        success: true,
+        orderId: result.order_id,
+        data: result.data
+      };
+    } else {
+      throw new Error(result.error || 'Unknown error occurred while saving order');
+    }
+    
+  } catch (error) {
+    console.error('Error saving order to database:', error);
+    return {
+      success: false,
+      error: error.message
+    };
+  }
+}
+
+// Main payment completion function
+async function completePayment(paymentType) {
+  try {
+    console.log('Starting payment completion process...');
+    
+    // Show loading state
+    const loadingDiv = document.createElement('div');
+    loadingDiv.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:white;padding:20px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,0.3);z-index:10000;text-align:center;';
+    loadingDiv.innerHTML = '<div style="margin-bottom:10px;">Processing...</div><div style="font-size:12px;color:#666;">Saving order...</div>';
+    document.body.appendChild(loadingDiv);
+    
+    // Get order data
+    const currentUser = getCurrentUserEmail();
+    const orderData = JSON.parse(localStorage.getItem(`currentOrder_${currentUser}`) || '{}');
+    
+    if (!orderData.cartItems || orderData.cartItems.length === 0) {
+      throw new Error('No order data found');
+    }
+    
+    // Get address data
+    const addressData = JSON.parse(localStorage.getItem(`selectedAddress_${currentUser}`) || 
+                                  localStorage.getItem('selectedAddress') || 
+                                  localStorage.getItem('addressData') || '{}');
+    
+    if (!addressData.fullName) {
+      throw new Error('No delivery address data found');
+    }
+    
+    // Update loading message
+    loadingDiv.innerHTML = '<div style="margin-bottom:10px;">Processing...</div><div style="font-size:12px;color:#666;">Saving delivery address...</div>';
+    
+    // Save delivery address to database
+    const deliverySaveResult = await saveDeliveryAddress(addressData);
+    
+    if (!deliverySaveResult.success) {
+      throw new Error('Failed to save delivery address: ' + deliverySaveResult.error);
+    }
+    
+    // Update loading message
+    loadingDiv.innerHTML = '<div style="margin-bottom:10px;">Processing...</div><div style="font-size:12px;color:#666;">Saving order...</div>';
+    
+    // Prepare payment data
+    const paymentData = {
+      method: paymentType.toLowerCase() === 'order' ? 'cod' : 'upi',
+      status: 'paid',
+      timestamp: new Date().toISOString(),
+      deliveryId: deliverySaveResult.deliveryId
+    };
+    
+    // Save order to database (include delivery_id)
+    const orderSaveResult = await saveOrderToDatabase({
+      ...orderData,
+      deliveryId: deliverySaveResult.deliveryId
+    }, paymentData);
+    
+    if (!orderSaveResult.success) {
+      throw new Error('Failed to save order: ' + orderSaveResult.error);
+    }
+    
+    // Update loading message
+    loadingDiv.innerHTML = '<div style="margin-bottom:10px;">Processing...</div><div style="font-size:12px;color:#666;">Clearing cart...</div>';
+    
+    // Clear from database
+    const cartCleared = await clearCartFromDatabase();
+    
+    // Clear localStorage
+    const keysToRemove = [
+      `cartSelection_${currentUser}`,
+      `cartQuantities_${currentUser}`,
+      `cart_${currentUser}`,
+      `currentOrder_${currentUser}`,
+      `selectedAddress_${currentUser}`,
+      'cartGrandTotal',
+      'selectedAddress',
+      'addressData',
+      'currentOrderData'
+    ];
+    
+    keysToRemove.forEach(key => {
+      if (localStorage.getItem(key)) {
+        console.log(`Removing localStorage key: ${key}`);
+        localStorage.removeItem(key);
+      }
+    });
+    
+    // Remove loading div
+    document.body.removeChild(loadingDiv);
+    
+    // Show success message with order and delivery IDs
+    let message;
+    if (cartCleared) {
+      message = `${paymentType} completed successfully!<br>Order ID: #${orderSaveResult.orderId}<br>Delivery ID: #${deliverySaveResult.deliveryId}<br>Your order and delivery address have been saved.`;
+    } else {
+      message = `${paymentType} completed!<br>Order ID: #${orderSaveResult.orderId}<br>Delivery ID: #${deliverySaveResult.deliveryId}<br>Order and delivery address saved successfully.`;
+    }
+    
+    // Show success message
+    const successDiv = document.createElement('div');
+    successDiv.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#d4edda;color:#155724;padding:20px;border-radius:10px;border:1px solid #c3e6cb;box-shadow:0 4px 20px rgba(0,0,0,0.3);z-index:10000;text-align:center;max-width:450px;';
+    successDiv.innerHTML = `
+      <div style="font-size:18px;font-weight:bold;margin-bottom:10px;">✓ Payment Successful!</div>
+      <div style="margin-bottom:15px;">${message}</div>
+      <div style="margin-bottom:15px;font-size:14px;color:#666;">
+        Delivery to: ${addressData.fullName}<br>
+        ${addressData.address}, ${addressData.city} - ${addressData.pincode}
+      </div>
+      <button onclick="this.parentElement.remove(); window.location.href='home.html';" style="background:#28a745;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;margin-right:10px;">Continue Shopping</button>
+      <button onclick="this.parentElement.remove(); window.location.href='orders.html';" style="background:#007bff;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;">View Orders</button>
+    `;
+    document.body.appendChild(successDiv);
+    
+    // Auto-redirect after 10 seconds if user doesn't click
+    setTimeout(() => {
+      if (document.body.contains(successDiv)) {
+        successDiv.remove();
+        window.location.href = 'home.html';
+      }
+    }, 10000);
+    
+    console.log('Payment completion process finished with order ID:', orderSaveResult.orderId, 'and delivery ID:', deliverySaveResult.deliveryId);
+    
+  } catch (error) {
+    console.error('Error in completePayment:', error);
+    
+    // Remove any loading divs
+    const loadingDivs = document.querySelectorAll('div[style*="position:fixed"]');
+    loadingDivs.forEach(div => {
+      if (div.textContent.includes('Processing')) {
+        div.remove();
+      }
+    });
+    
+    // Show error message with specific details
+    const errorDiv = document.createElement('div');
+    errorDiv.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);background:#f8d7da;color:#721c24;padding:20px;border-radius:10px;border:1px solid #f5c6cb;box-shadow:0 4px 20px rgba(0,0,0,0.3);z-index:10000;text-align:center;max-width:400px;';
+    errorDiv.innerHTML = `
+      <div style="font-size:18px;font-weight:bold;margin-bottom:10px;">❌ Payment Error</div>
+      <div style="margin-bottom:15px;">${error.message}</div>
+      <button onclick="this.parentElement.remove();" style="background:#dc3545;color:white;border:none;padding:10px 20px;border-radius:5px;cursor:pointer;">Close</button>
+    `;
+    document.body.appendChild(errorDiv);
+  }
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+  updatePaymentPrices();
+  
+  // Get DOM elements
+  const upiOption = document.getElementById('upi-option');
+  const codOption = document.getElementById('cod-option');
+  const upiDetails = document.getElementById('upi-details');
+  const codDetails = document.getElementById('cod-details');
+  const methodOptions = document.querySelectorAll('.method-option');
+
+  // Show UPI by default
+  upiDetails.style.display = '';
+  codDetails.style.display = 'none';
+
+  // UPI option click handler
+  upiOption.addEventListener('click', function() {
+    upiDetails.style.display = '';
+    codDetails.style.display = 'none';
+    methodOptions.forEach(opt => opt.classList.remove('selected'));
+    upiOption.classList.add('selected');
+    
+    // Update total amount display for UPI (no extra COD fee)
+    if (window.paymentAmounts) {
+      document.getElementById('total-amount').textContent = `₹${window.paymentAmounts.upiTotal.toLocaleString()}`;
+    }
+  });
+
+  // COD option click handler
+  codOption.addEventListener('click', function() {
+    upiDetails.style.display = 'none';
+    codDetails.style.display = '';
+    methodOptions.forEach(opt => opt.classList.remove('selected'));
+    codOption.classList.add('selected');
+    
+    // Update total amount display for COD (with extra ₹10 fee)
+    if (window.paymentAmounts) {
+      document.getElementById('total-amount').textContent = `₹${window.paymentAmounts.codTotal.toLocaleString()}`;
+    }
+  });
+
+  // Switch to UPI link inside COD box
+  document.addEventListener('click', function(e) {
+    if (e.target.classList.contains('switch-upi')) {
+      upiOption.click();
+    }
+  });
+
+  // COD Place Order button
+  document.getElementById('cod-place-btn').addEventListener('click', async function(e) {
+    e.preventDefault();
+    
+    // Show processing state
+    this.disabled = true;
+    const originalText = this.textContent;
+    this.textContent = 'Processing...';
+    
+    try {
+      // Complete payment with order saving
+      await completePayment('Order');
+    } catch (error) {
+      console.error('Payment error:', error);
+      alert('Payment failed. Please try again.');
+    } finally {
+      this.disabled = false;
+      this.textContent = originalText;
+    }
+  });
+
+  // UPI Scan & Pay button
+  document.getElementById('upi-scan-btn').addEventListener('click', async function(e) {
+    e.preventDefault();
+    
+    // Show processing state
+    this.disabled = true;
+    const originalText = this.textContent;
+    this.textContent = 'Processing...';
+    
+    try {
+      // Simulate payment processing delay for UPI
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      await completePayment('Payment');
+    } catch (error) {
+      console.error('Payment error:', error);
+      alert('Payment failed. Please try again.');
+    } finally {
+      this.disabled = false;
+      this.textContent = originalText;
+    }
+  });
+});
+
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Panel - Settings & Security</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      display: flex;
+      background: #f9fafb;
+      color: #333;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px; height: 100vh; background: #3e1f47; color: white;
+      position: fixed; left: 0; top: 0; padding-top: 1rem;
+    }
+    .sidebar h2 { text-align: center; margin-bottom: 1rem; font-size: 1.3rem;
+      background: #2c1433; padding: 10px; }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar ul li { margin: 0.8rem 0; }
+    .sidebar a {
+      color: #d1d5db; text-decoration: none; padding: 10px 20px;
+      display: block; border-radius: 6px; transition: background 0.3s ease;
+    }
+    .sidebar a:hover { background: #5c2f6e; color: white; }
+
+    /* Main Content */
+    .main {
+      margin-left: 240px;
+      padding: 2rem;
+      flex: 1;
+    }
+    .header {
+      background: #4f46e5;
+      color: white;
+      padding: 1rem;
+      border-radius: 10px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      background: #e5e7eb;
+      border-bottom: 2px solid #d1d5db;
+      border-radius: 8px 8px 0 0;
+      overflow: hidden;
+    }
+    .tab {
+      flex: 1;
+      padding: 1rem;
+      text-align: center;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+    .tab:hover { background: #d1d5db; }
+    .tab.active {
+      background: #fff;
+      border-bottom: 2px solid #4f46e5;
+      color: #4f46e5;
+    }
+    .content {
+      padding: 2rem;
+      background: #fff;
+      border-radius: 0 0 8px 8px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    .hidden { display: none; }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      margin-bottom: 0.5rem;
+      font-weight: bold;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border: 1px solid #d1d5db;
+      border-radius: 6px;
+      font-size: 1rem;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    button {
+      padding: 0.6rem 1.2rem;
+      border: none;
+      border-radius: 6px;
+      background: #4f46e5;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-size: 1rem;
+      margin-top: 0.5rem;
+    }
+    button:hover { background: #3730a3; }
+
+    .card {
+      background: white;
+      padding: 1.5rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 2rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <h2>🛍️ Cosmetics Admin</h2>
+    <ul>
+     <li><a href="dashboard.html">📊 Dashboard</a></li>
+      <li><a href="productmanagement.html">📦 Products</a></li>
+      <li><a href="ordermanagement.html">📝 Orders</a></li>
+      <li><a href="customers.html">👥 Customers</a></li>
+      <li><a href="queries.html">💬 Queries</a></li>
+      <li><a href="settings.html">⚙ Settings</a></li>
+      <li><a href="logout.php">🚪 Logout</a></li>
+      
+
+    </ul>
+  </aside>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="header">⚙️ Settings & Security</div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-target="store">⚙️ Store Settings</div>
+      <div class="tab" data-target="policies">📜 Policy Pages</div>
+      <div class="tab" data-target="security">🔒 Security</div>
+    </div>
+
+    <!-- Content -->
+    <div class="content">
+      <!-- Store Settings -->
+      <div id="store" class="section">
+        <div class="card">
+          <h2>⚙️ Store Settings</h2>
+          <form>
+            <div class="form-group">
+              <label for="currency">Default Currency</label>
+              <select id="currency">
+                <option value="INR">₹ INR (Indian Rupee)</option>
+                <option value="USD">$ USD (US Dollar)</option>
+                <option value="EUR">€ EUR (Euro)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="tax">Tax Rate (%)</label>
+              <input type="number" id="tax" placeholder="e.g. 18">
+            </div>
+            <div class="form-group">
+              <label for="shipping">Shipping Rules</label>
+              <textarea id="shipping" placeholder="e.g. Free shipping above ₹1000, Standard ₹50 below"></textarea>
+            </div>
+            <button type="button">💾 Save Settings</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Policy Pages -->
+      <div id="policies" class="section hidden">
+        <div class="card">
+          <h2>📜 Policy Pages</h2>
+          <div class="form-group">
+            <label for="privacy">Privacy Policy</label>
+            <textarea id="privacy" placeholder="Enter your privacy policy..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="returns">Returns & Refund Policy</label>
+            <textarea id="returns" placeholder="Enter your returns & refund policy..."></textarea>
+          </div>
+          <div class="form-group">
+            <label for="terms">Terms & Conditions</label>
+            <textarea id="terms" placeholder="Enter your terms & conditions..."></textarea>
+          </div>
+          <button type="button">💾 Save Policies</button>
+        </div>
+      </div>
+
+      <!-- Security Settings -->
+      <div id="security" class="section hidden">
+        <div class="card">
+          <h2>🔒 Security Settings</h2>
+          <form>
+            <div class="form-group">
+              <label for="password">Change Admin Password</label>
+              <input type="password" id="password" placeholder="New Password">
+            </div>
+            <div class="form-group">
+              <label for="confirmPassword">Confirm Password</label>
+              <input type="password" id="confirmPassword" placeholder="Confirm Password">
+            </div>
+            <button type="button">🔑 Update Password</button>
+          </form>
+          <hr style="margin:1.5rem 0;">
+          <div class="form-group">
+            <label>Two-Factor Authentication</label>
+            <select>
+              <option>Disabled</option>
+              <option>Enabled (Email)</option>
+              <option>Enabled (SMS)</option>
+            </select>
+          </div>
+          <button type="button">📲 Save Security Settings</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const sections = {
+      store: document.getElementById("store"),
+      policies: document.getElementById("policies"),
+      security: document.getElementById("security")
+    };
+
+    // Switch between tabs
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        Object.values(sections).forEach(sec => sec.classList.add("hidden"));
+        sections[tab.dataset.target].classList.remove("hidden");
+      });
+    });
+  </script>
+</body>
+</html>

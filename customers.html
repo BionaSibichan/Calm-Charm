@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers - Admin Panel</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; font-family: 'Poppins', sans-serif; display: flex; background: #f9fafb; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 220px; height: 100vh; background: #3e1f47; color: white;
+      position: fixed; left: 0; top: 0; padding-top: 1rem;
+    }
+    .sidebar h2 { text-align: center; margin-bottom: 1rem; font-size: 1.3rem;
+      background: #2c1433; padding: 10px; }
+    .sidebar ul { list-style: none; padding: 0; }
+    .sidebar ul li { margin: 0.8rem 0; }
+    .sidebar a {
+      color: #d1d5db; text-decoration: none; padding: 10px 20px;
+      display: block; border-radius: 6px; transition: background 0.3s ease;
+    }
+    .sidebar a:hover { background: #5c2f6e; color: white; }
+
+    /* Main content */
+    .main { margin-left: 220px; padding: 20px; width: 100%; }
+    .topbar {
+      background: #fff; padding: 15px 20px; border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1); margin-bottom: 20px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .topbar h1 { font-size: 1.3rem; color: #3e1f47; }
+
+    /* Tabs */
+    .tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+    .tab {
+      background: #e5e7eb; padding: 10px 15px; border-radius: 8px;
+      cursor: pointer; font-weight: 500; transition: background 0.3s ease;
+    }
+    .tab.active, .tab:hover { background: #4f46e5; color: white; }
+
+    /* Table */
+    table {
+      width: 100%; border-collapse: collapse; background: #fff;
+      border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+    th { background: #f3f4f6; font-weight: 600; color: #374151; }
+    tr:hover td { background: #f9fafb; }
+    button {
+      padding: 6px 12px; border: none; border-radius: 6px;
+      background: #4f46e5; color: white; cursor: pointer; font-size: 0.9rem;
+    }
+    button:hover { background: #4338ca; }
+
+    /* Hidden sections */
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+    <ul>
+      <li><a href="dashboard.html">📊 Dashboard</a></li>
+      <li><a href="productmanagement.html">📦 Products</a></li>
+      <li><a href="ordermanagement.html">📝 Orders</a></li>
+      <li><a href="customers.html">👥 Customers</a></li>
+      <li><a href="queries.html">💬 Queries</a></li>
+      <li><a href="settings.html">⚙ Settings</a></li>
+      <li><a href="logout.php">🚪 Logout</a></li>
+    </ul>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Customer Management</h1>
+      <span>Welcome, Admin</span>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-target="allCustomers">👥 View All Customers</div>
+      <div class="tab" data-target="orderHistory">📜 Customer Order History</div>
+    </div>
+
+    <!-- All Customers Section -->
+    <div id="allCustomers">
+      <table>
+        <thead>
+          <tr>
+            <th>Customer ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Phone</th>
+            <th>Join Date</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>C001</td>
+            <td>Priya Sharma</td>
+            <td>priya@example.com</td>
+            <td>+91 9876543210</td>
+            <td>2025-05-12</td>
+            <td><button onclick="showOrders('Priya Sharma')">View Orders</button></td>
+          </tr>
+          <tr>
+            <td>C002</td>
+            <td>Amit Verma</td>
+            <td>amit@example.com</td>
+            <td>+91 9123456780</td>
+            <td>2025-06-20</td>
+            <td><button onclick="showOrders('Amit Verma')">View Orders</button></td>
+          </tr>
+          <tr>
+            <td>C003</td>
+            <td>Neha Gupta</td>
+            <td>neha@example.com</td>
+            <td>+91 9988776655</td>
+            <td>2025-07-03</td>
+            <td><button onclick="showOrders('Neha Gupta')">View Orders</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Customer Order History Section -->
+    <div id="orderHistory" class="hidden">
+      <h3 id="orderTitle">📜 All Customer Orders</h3>
+      <button onclick="resetOrders()">🔄 Show All Orders</button>
+      <br><br>
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Date</th>
+            <th>Amount</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody id="orderTableBody">
+          <!-- Orders will be loaded dynamically -->
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const sections = {
+      allCustomers: document.getElementById("allCustomers"),
+      orderHistory: document.getElementById("orderHistory")
+    };
+
+    let selectedCustomer = null; // keep track of current filter
+
+    // Dummy orders data
+    const orders = [
+      { id: "#1001", customer: "Priya Sharma", date: "2025-09-17", amount: "₹ 1,200", status: "Pending" },
+      { id: "#1002", customer: "Amit Verma", date: "2025-09-16", amount: "₹ 2,450", status: "Shipped" },
+      { id: "#1003", customer: "Neha Gupta", date: "2025-09-15", amount: "₹ 3,000", status: "Delivered" },
+      { id: "#1004", customer: "Priya Sharma", date: "2025-09-10", amount: "₹ 800", status: "Delivered" },
+      { id: "#1005", customer: "Amit Verma", date: "2025-09-05", amount: "₹ 1,600", status: "Cancelled" }
+    ];
+
+    // Load orders (filtered or all)
+    function loadOrders(customer = null) {
+      const tbody = document.getElementById("orderTableBody");
+      tbody.innerHTML = "";
+      const targetCustomer = customer || selectedCustomer;
+      const filtered = targetCustomer ? orders.filter(o => o.customer === targetCustomer) : orders;
+      
+      filtered.forEach(o => {
+        tbody.innerHTML += `
+          <tr>
+            <td>${o.id}</td>
+            <td>${o.customer}</td>
+            <td>${o.date}</td>
+            <td>${o.amount}</td>
+            <td>${o.status}</td>
+          </tr>`;
+      });
+
+      const title = document.getElementById("orderTitle");
+      title.innerText = targetCustomer ? `📜 Orders for ${targetCustomer}` : "📜 All Customer Orders";
+    }
+
+    // When clicking "View Orders"
+    function showOrders(customer) {
+      selectedCustomer = customer;  
+      document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+      document.querySelector('.tab[data-target="orderHistory"]').classList.add("active");
+
+      Object.values(sections).forEach(sec => sec.classList.add("hidden"));
+      sections["orderHistory"].classList.remove("hidden");
+
+      loadOrders(customer);
+    }
+
+    // Reset to show all orders
+    function resetOrders() {
+      selectedCustomer = null;
+      loadOrders();
+    }
+
+    // Tab switching
+    tabs.forEach(tab => {
+      tab.addEventListener("click", () => {
+        tabs.forEach(t => t.classList.remove("active"));
+        tab.classList.add("active");
+
+        Object.values(sections).forEach(sec => sec.classList.add("hidden"));
+        sections[tab.dataset.target].classList.remove("hidden");
+
+        if (tab.dataset.target === "orderHistory") {
+          loadOrders(); // show all orders by default
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

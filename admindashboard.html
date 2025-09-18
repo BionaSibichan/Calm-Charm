@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmetics Shop - Admin Dashboard</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* Global */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; display: flex; background: #f9f9f9; }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      height: 100vh;
+      background: #3e1f47;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      position: fixed;
+      left: 0;
+      top: 0;
+    }
+    .sidebar h2 {
+      text-align: center;
+      padding: 20px;
+      background: #2c1433;
+      font-size: 1.2rem;
+      letter-spacing: 1px;
+    }
+    .sidebar ul { list-style: none; padding: 20px 0; }
+    .sidebar ul li {
+      padding: 12px 20px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .sidebar ul li:hover { background: #5c2f6e; }
+    
+    /* Main */
+    .main {
+      margin-left: 240px;
+      padding: 20px;
+      width: 100%;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #fff;
+      padding: 15px 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      margin-bottom: 20px;
+    }
+    .topbar h1 { font-size: 1.4rem; color: #3e1f47; }
+    .topbar .admin { font-weight: 600; }
+
+    /* Cards */
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .card h3 { font-size: 1rem; color: #555; margin-bottom: 10px; }
+    .card p { font-size: 1.4rem; font-weight: 600; color: #3e1f47; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+ <div class="sidebar">
+  <h2>Admin Panel</h2>
+  <ul>
+    <li>📊 <a href="admindashboard.html" style="color:inherit; text-decoration:none;">Dashboard</a></li>
+    <li>💄 <a href="productmanagement.html" style="color:inherit; text-decoration:none;">Products</a></li>
+    <li>🛍️ <a href="categories.html" style="color:inherit; text-decoration:none;">Categories</a></li>
+    <li>📦 <a href="ordermanagement.html" style="color:inherit; text-decoration:none;">Orders</a></li>
+    <li>👥 <a href="customers.html" style="color:inherit; text-decoration:none;">Customers</a></li>
+    <li>⭐ <a href="reviews.html" style="color:inherit; text-decoration:none;">Reviews</a></li>
+    <li>📨<a href="querries.html" style="color:inherit; text-decoration:none;">Querries</a></li>
+    <li>📈 <a href="reports.html" style="color:inherit; text-decoration:none;">Reports</a></li>
+    <li>⚙️ <a href="settings.html" style="color:inherit; text-decoration:none;">Settings</a></li>
+    <li>🚪 <a href="logout.php" id="logoutLink" style="color:inherit; text-decoration:none;">Logout</a></li>
+  </ul>
+</div>
+
+  <!-- Main -->
+  <div class="main">
+    <div class="topbar">
+      <h1>Dashboard</h1>
+      <span class="admin">Welcome, Admin</span>
+    </div>
+
+    <div class="cards">
+      <div class="card">
+        <h3>Today’s Sales</h3>
+        <p>₹ 10</p>
+      </div>
+      <div class="card">
+        <h3>Total Orders</h3>
+        <p>58</p>
+      </div>
+      <div class="card">
+        <h3>Low Stock Alerts</h3>
+        <p>3 Items</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
